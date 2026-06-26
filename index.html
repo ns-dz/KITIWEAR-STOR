@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KITIWEAR GIRL</title>
+<!-- أيقونة الموقع KITIWEAR (KW) - لون وردي وأسود -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230d0d0d'/%3E%3Ctext x='50' y='68' font-family='Arial, sans-serif' font-size='48' font-weight='900' text-anchor='middle' fill='%23ff3b9f'%3EKW%3C/text%3E%3C/svg%3E">
+    
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ──────────────────────────────────────────── */
+:root {
+  --pink:        #E8175D;
+  --pink-hi:     #FF3D7F;
+  --pink-dim:    rgba(232,23,93,.12);
+  --pink-glow:   rgba(232,23,93,.35);
+  --ink:         #080810;
+  --surface:     #0f0f18;
+  --card:        #14141f;
+  --card-hi:     #1c1c2a;
+  --line:        rgba(255,255,255,.07);
+  --line-pink:   rgba(232,23,93,.18);
+  --text:        #ffffff;
+  --muted:       rgba(255,255,255,.42);
+  --subtle:      rgba(255,255,255,.08);
+  --radius-sm:   10px;
+  --radius-md:   16px;
+  --radius-lg:   24px;
+  --radius-xl:   36px;
+  --ease:        cubic-bezier(.22,.68,0,1.2);
+}
+
+/* ─── RESET ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; font-size:16px; }
+body {
+  font-family:'Cairo', sans-serif;
+  background:var(--ink);
+  color:var(--text);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a { text-decoration:none; color:inherit; }
+button { font-family:inherit; cursor:pointer; border:none; outline:none; }
+img { display:block; max-width:100%; }
+
+/* ─── SCROLLBAR ───────────────────────────────────────── */
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:var(--ink); }
+::-webkit-scrollbar-thumb { background:var(--pink); border-radius:2px; }
+
+/* ─── LOADER ──────────────────────────────────────────── */
+#loader {
+  position:fixed; inset:0; z-index:9999;
+  background:var(--ink);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:2rem;
+  transition:opacity .7s ease, visibility .7s ease;
+}
+#loader.out { opacity:0; visibility:hidden; }
+.loader-wordmark {
+  font-family:'Cairo', sans-serif;
+  font-size:2rem; font-weight:900; letter-spacing:.35em;
+  color:var(--text);
+}
+.loader-wordmark span { color:var(--pink); }
+.loader-bar {
+  width:180px; height:2px;
+  background:var(--subtle);
+  border-radius:1px; overflow:hidden;
+  position:relative;
+}
+.loader-fill {
+  position:absolute; top:0; left:0; height:100%;
+  background:var(--pink);
+  width:0%;
+  transition:width 1s ease;
+}
+
+/* ─── HEADER ──────────────────────────────────────────── */
+#hdr {
+  position:fixed; inset-block-start:0; inset-inline:0; z-index:900;
+  height:68px;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 6%;
+  background:rgba(8,8,16,.7);
+  backdrop-filter:blur(24px) saturate(180%);
+  border-bottom:1px solid var(--line);
+  transition:height .3s ease, background .3s ease;
+}
+#hdr.compact { height:56px; background:rgba(8,8,16,.92); }
+
+.wordmark {
+  font-family:'Cairo', sans-serif;
+  font-size:1.45rem; font-weight:900;
+  letter-spacing:.25em;
+  background:linear-gradient(120deg, #fff 30%, var(--pink));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+
+.nav-links {
+  display:flex; align-items:center; gap:2.2rem;
+  list-style:none;
+}
+.nav-links a {
+  font-size:.82rem; font-weight:600; letter-spacing:.04em;
+  color:var(--muted);
+  position:relative;
+  transition:color .25s;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:-4px; inset-inline:0;
+  height:1px; background:var(--pink);
+  transform:scaleX(0); transform-origin:right;
+  transition:transform .3s ease;
+}
+.nav-links a:hover { color:var(--text); }
+.nav-links a:hover::after { transform:scaleX(1); transform-origin:left; }
+
+.hdr-cta {
+  display:flex; align-items:center; gap:.5rem;
+  padding:.5rem 1.3rem;
+  border-radius:100px;
+  background:var(--pink);
+  color:#fff;
+  font-size:.8rem; font-weight:700; letter-spacing:.04em;
+  transition:background .25s, transform .2s, box-shadow .25s;
+  box-shadow:0 0 0 0 var(--pink-glow);
+}
+.hdr-cta:hover {
+  background:var(--pink-hi);
+  transform:translateY(-1px);
+  box-shadow:0 6px 24px var(--pink-glow);
+}
+.hdr-cta svg { transition:transform .3s ease; }
+.hdr-cta:hover svg { transform:rotate(15deg); }
+
+/* Hamburger */
+.burger {
+  display:none; flex-direction:column; gap:5px;
+  background:none; padding:4px;
+}
+.burger span {
+  display:block; width:22px; height:1.5px;
+  background:var(--text); border-radius:1px;
+  transition:all .3s ease;
+}
+.burger.open span:nth-child(1) { transform:translateY(6.5px) rotate(45deg); }
+.burger.open span:nth-child(2) { opacity:0; }
+.burger.open span:nth-child(3) { transform:translateY(-6.5px) rotate(-45deg); }
+
+/* Mobile menu */
+.mob-menu {
+  display:none; position:fixed;
+  inset-block-start:68px; inset-inline:0;
+  background:rgba(8,8,16,.97);
+  backdrop-filter:blur(30px);
+  padding:2.5rem 6%;
+  flex-direction:column; gap:1.6rem;
+  border-bottom:1px solid var(--line);
+  z-index:850;
+}
+.mob-menu.show { display:flex; }
+.mob-menu a {
+  font-size:1.1rem; font-weight:700;
+  color:var(--muted); transition:color .2s;
+}
+.mob-menu a:hover { color:var(--text); }
+
+/* ─── HERO ────────────────────────────────────────────── */
+#hero {
+  min-height:100svh;
+  display:grid; grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:0;
+  padding:90px 6% 60px;
+  position:relative; overflow:hidden;
+}
+
+/* Ambient background */
+.hero-ambient {
+  position:absolute; inset:0; pointer-events:none;
+  overflow:hidden;
+}
+.amb-circle {
+  position:absolute; border-radius:50%;
+  filter:blur(120px); opacity:.18;
+}
+.amb-1 { width:600px; height:600px; background:var(--pink); right:-100px; top:-100px; animation:amb-drift 12s ease-in-out infinite alternate; }
+.amb-2 { width:400px; height:400px; background:#7B2FFF; left:-80px; bottom:100px; animation:amb-drift 15s ease-in-out infinite alternate-reverse; }
+@keyframes amb-drift { from{transform:translate(0,0)} to{transform:translate(40px,30px)} }
+
+/* Grid texture */
+.hero-grid {
+  position:absolute; inset:0; pointer-events:none;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size:72px 72px;
+  mask-image:radial-gradient(ellipse 70% 70% at 50% 50%, black, transparent);
+}
+
+.hero-copy { position:relative; z-index:2; }
+
+.hero-tag {
+  display:inline-flex; align-items:center; gap:.5rem;
+  padding:.35rem 1rem;
+  border-radius:100px;
+  background:var(--pink-dim);
+  border:1px solid var(--line-pink);
+  font-size:.72rem; font-weight:700; letter-spacing:.1em;
+  color:var(--pink-hi); text-transform:uppercase;
+  margin-bottom:1.8rem;
+  animation:fade-up .6s .2s var(--ease) both;
+}
+.hero-tag svg { color:var(--pink-hi); }
+
+.hero-h1 {
+  font-size:clamp(2.6rem, 5.5vw, 5rem);
+  font-weight:900; line-height:1.05;
+  letter-spacing:-.02em;
+  animation:fade-up .7s .35s var(--ease) both;
+}
+.hero-h1 em {
+  font-family:'Playfair Display', serif;
+  font-style:italic;
+  background:linear-gradient(135deg, var(--pink-hi), #ff8ec8 80%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+
+.hero-p {
+  margin-top:1.3rem;
+  font-size:1rem; line-height:1.9;
+  color:var(--muted); max-width:400px;
+  animation:fade-up .7s .5s var(--ease) both;
+}
+
+.hero-actions {
+  display:flex; flex-wrap:wrap; gap:1rem;
+  margin-top:2.2rem;
+  animation:fade-up .7s .65s var(--ease) both;
+}
+.btn-fill {
+  display:inline-flex; align-items:center; gap:.55rem;
+  padding:.72rem 1.8rem;
+  border-radius:100px;
+  background:var(--pink);
+  color:#fff; font-size:.88rem; font-weight:700;
+  transition:all .25s;
+  box-shadow:0 4px 20px rgba(232,23,93,.3);
+}
+.btn-fill:hover { background:var(--pink-hi); transform:translateY(-2px); box-shadow:0 8px 32px rgba(232,23,93,.45); }
+.btn-ghost {
+  display:inline-flex; align-items:center; gap:.55rem;
+  padding:.72rem 1.8rem;
+  border-radius:100px;
+  border:1px solid var(--line-pink);
+  color:var(--pink-hi); font-size:.88rem; font-weight:700;
+  transition:all .25s;
+}
+.btn-ghost:hover { background:var(--pink-dim); border-color:var(--pink); }
+
+.hero-kpi {
+  display:flex; gap:2.5rem;
+  margin-top:3rem;
+  animation:fade-up .7s .8s var(--ease) both;
+}
+.kpi { }
+.kpi-n {
+  font-size:1.9rem; font-weight:900;
+  font-family:'Cairo', sans-serif; line-height:1;
+  color:var(--pink);
+}
+.kpi-l { font-size:.72rem; color:var(--muted); margin-top:.3rem; letter-spacing:.03em; }
+
+/* Hero visual side */
+.hero-vis {
+  position:relative; z-index:2;
+  display:flex; align-items:center; justify-content:center;
+  animation:fade-up .8s .4s var(--ease) both;
+}
+.hero-frame {
+  position:relative; width:100%; max-width:480px;
+}
+.hero-img-box {
+  width:100%; aspect-ratio:3/4;
+  border-radius:var(--radius-xl);
+  background:linear-gradient(145deg, #1a1226, #241528);
+  border:1px solid var(--line-pink);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:1rem; overflow:hidden; position:relative;
+}
+.hero-img-box::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(circle at 50% 80%, rgba(232,23,93,.12), transparent 60%);
+}
+.hero-img-box svg { color:rgba(232,23,93,.25); }
+.hero-img-box span { font-size:1.1rem; font-weight:700; color:rgba(255,255,255,.15); letter-spacing:.2em; }
+
+/* Float chips */
+.chip {
+  position:absolute;
+  background:rgba(20,20,31,.92);
+  border:1px solid var(--line-pink);
+  border-radius:var(--radius-md);
+  padding:.65rem 1rem;
+  display:flex; align-items:center; gap:.6rem;
+  font-size:.77rem; font-weight:700;
+  backdrop-filter:blur(12px);
+  white-space:nowrap;
+  box-shadow:0 8px 32px rgba(0,0,0,.4);
+}
+.chip svg { color:var(--pink-hi); flex-shrink:0; }
+.chip-top { top:5%; left:-14%; animation:float 5s ease-in-out infinite; }
+.chip-bot { bottom:12%; right:-12%; animation:float 5s ease-in-out infinite .6s; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+/* ─── MARQUEE STRIP ───────────────────────────────────── */
+.marquee-wrap {
+  overflow:hidden;
+  border-block:1px solid var(--line);
+  padding:1rem 0;
+  background:var(--surface);
+}
+.marquee-track {
+  display:flex; gap:3rem;
+  animation:marquee 18s linear infinite;
+  width:max-content;
+}
+.marquee-item {
+  display:flex; align-items:center; gap:.6rem;
+  font-size:.78rem; font-weight:700; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--muted);
+  white-space:nowrap;
+}
+.marquee-item svg { color:var(--pink); }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ─── SECTION SHELL ───────────────────────────────────── */
+.section { padding:110px 6%; }
+.section-alt { background:var(--surface); }
+
+.eyebrow {
+  display:inline-flex; align-items:center; gap:.5rem;
+  font-size:.72rem; font-weight:700; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--pink);
+  margin-bottom:1rem;
+}
+.eyebrow svg { flex-shrink:0; }
+
+.section-h2 {
+  font-size:clamp(1.9rem, 3.5vw, 3rem);
+  font-weight:900; line-height:1.08; letter-spacing:-.02em;
+}
+.section-h2 em {
+  font-family:'Playfair Display', serif;
+  font-style:italic; color:var(--pink);
+}
+.section-body {
+  font-size:.92rem; line-height:1.9;
+  color:var(--muted); max-width:480px;
+  margin-top:.9rem;
+}
+
+/* ─── ABOUT ───────────────────────────────────────────── */
+#about .inner {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:6rem; align-items:center;
+}
+.about-visual { position:relative; }
+.about-img {
+  width:100%; aspect-ratio:4/5;
+  border-radius:var(--radius-xl);
+  background:linear-gradient(145deg,#131320,#1e1228);
+  border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center;
+  overflow:hidden; position:relative;
+}
+.about-img::after {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(circle at 30% 70%, rgba(232,23,93,.1), transparent 60%);
+}
+.about-img svg { color:rgba(232,23,93,.2); }
+
+.about-accent {
+  position:absolute; bottom:-20px; right:-20px;
+  background:var(--pink);
+  border-radius:var(--radius-md);
+  padding:1.4rem 1.8rem; text-align:center;
+  box-shadow:0 12px 40px rgba(232,23,93,.4);
+}
+.about-accent strong {
+  display:block; font-size:2.2rem; font-weight:900;
+  font-family:'Cairo', sans-serif; line-height:1;
+  color:#fff;
+}
+.about-accent span { font-size:.78rem; color:rgba(255,255,255,.75); margin-top:.3rem; display:block; }
+
+.about-pills {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:1rem; margin-top:2.5rem;
+}
+.pill {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-md);
+  padding:1.1rem 1.2rem;
+  display:flex; align-items:flex-start; gap:.8rem;
+  transition:all .3s ease;
+}
+.pill:hover {
+  border-color:var(--line-pink);
+  background:var(--card-hi);
+  transform:translateY(-3px);
+  box-shadow:0 8px 30px rgba(0,0,0,.3);
+}
+.pill-icon {
+  width:38px; height:38px; border-radius:var(--radius-sm);
+  background:var(--pink-dim); border:1px solid var(--line-pink);
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+  color:var(--pink-hi);
+}
+.pill-title { font-size:.85rem; font-weight:700; }
+.pill-desc  { font-size:.76rem; color:var(--muted); margin-top:.25rem; line-height:1.5; }
+
+/* ─── PRODUCTS ────────────────────────────────────────── */
+#products .prods-head {
+  display:flex; align-items:flex-end; justify-content:space-between;
+  gap:1rem; flex-wrap:wrap; margin-bottom:3rem;
+}
+.products-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(270px,1fr));
+  gap:1.5rem;
+}
+.prod-card {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  transition:all .35s ease;
+  cursor:pointer;
+}
+.prod-card:hover {
+  border-color:var(--line-pink);
+  transform:translateY(-6px);
+  box-shadow:0 20px 60px rgba(0,0,0,.5), 0 0 0 1px var(--line-pink);
+}
+.prod-img {
+  width:100%; height:260px; position:relative;
+  background:linear-gradient(145deg,#131320,#1e1228);
+  display:flex; align-items:center; justify-content:center;
+  color:rgba(232,23,93,.2);
+  overflow:hidden;
+}
+.prod-img img {
+  width:100%; height:100%; object-fit:cover;
+  position:absolute; inset:0;
+  transition:transform .6s ease;
+}
+.prod-card:hover .prod-img img { transform:scale(1.05); }
+.prod-badge {
+  position:absolute; top:12px; right:12px; z-index:2;
+  background:var(--pink);
+  color:#fff; font-size:.68rem; font-weight:700;
+  padding:.25rem .7rem; border-radius:100px;
+  letter-spacing:.04em;
+}
+.prod-body { padding:1.3rem; }
+.prod-name { font-size:.95rem; font-weight:700; margin-bottom:.4rem; }
+.prod-desc { font-size:.78rem; color:var(--muted); line-height:1.6; margin-bottom:1rem; }
+.prod-foot { display:flex; align-items:center; justify-content:space-between; gap:.5rem; }
+.prod-prices { }
+.price-new { font-size:1.15rem; font-weight:900; color:var(--pink); }
+.price-old { font-size:.78rem; color:var(--muted); text-decoration:line-through; margin-top:.1rem; }
+.btn-cart {
+  width:40px; height:40px; border-radius:var(--radius-sm);
+  background:var(--pink-dim); border:1px solid var(--line-pink);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--pink-hi);
+  transition:all .25s;
+  flex-shrink:0;
+}
+.btn-cart:hover { background:var(--pink); color:#fff; border-color:var(--pink); }
+
+.empty-state {
+  grid-column:1/-1; text-align:center;
+  padding:80px 20px; color:var(--muted);
+}
+.empty-state svg { color:var(--line-pink); margin-bottom:1rem; }
+.empty-state p { font-size:.9rem; }
+
+/* ─── WHY ─────────────────────────────────────────────── */
+#why .why-head { text-align:center; max-width:520px; margin:0 auto 4rem; }
+.why-head .section-body { margin-inline:auto; }
+.why-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+  gap:1.5rem;
+}
+.why-card {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:2rem 1.5rem;
+  transition:all .35s ease;
+  position:relative; overflow:hidden;
+}
+.why-card::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(135deg, var(--pink-dim), transparent 50%);
+  opacity:0; transition:opacity .35s;
+}
+.why-card:hover { border-color:var(--line-pink); transform:translateY(-4px); box-shadow:0 12px 40px rgba(0,0,0,.35); }
+.why-card:hover::before { opacity:1; }
+.why-ic {
+  width:52px; height:52px; border-radius:var(--radius-md);
+  background:var(--pink-dim); border:1px solid var(--line-pink);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--pink-hi); margin-bottom:1.3rem;
+  transition:all .3s ease;
+}
+.why-card:hover .why-ic { background:var(--pink); color:#fff; border-color:transparent; }
+.why-title { font-size:.9rem; font-weight:700; margin-bottom:.5rem; }
+.why-desc  { font-size:.78rem; color:var(--muted); line-height:1.7; }
+
+/* ─── CONTACT ─────────────────────────────────────────── */
+#contact .inner {
+  display:grid; grid-template-columns:1fr 1.1fr;
+  gap:5rem; align-items:start;
+}
+.contact-info { }
+.c-item {
+  display:flex; align-items:center; gap:1rem;
+  padding:1rem; border-radius:var(--radius-md);
+  border:1px solid var(--line);
+  background:var(--card); margin-bottom:1rem;
+  transition:border-color .25s, background .25s;
+}
+.c-item:hover { border-color:var(--line-pink); background:var(--card-hi); }
+.c-ic {
+  width:42px; height:42px; border-radius:var(--radius-sm);
+  background:var(--pink-dim); border:1px solid var(--line-pink);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--pink-hi); flex-shrink:0;
+}
+.c-text strong { display:block; font-size:.83rem; font-weight:700; }
+.c-text span   { font-size:.76rem; color:var(--muted); }
+
+.socials { display:flex; gap:.75rem; margin-top:2rem; }
+.soc-btn {
+  width:42px; height:42px; border-radius:var(--radius-sm);
+  background:var(--card); border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--muted);
+  transition:all .25s;
+}
+.soc-btn:hover { background:var(--pink); color:#fff; border-color:var(--pink); transform:translateY(-3px); }
+
+/* Form */
+.cform {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-xl);
+  padding:2.5rem;
+}
+.cform-title { font-size:1.05rem; font-weight:700; margin-bottom:1.8rem; display:flex; align-items:center; gap:.6rem; }
+.cform-title svg { color:var(--pink); }
+.fgrp { margin-bottom:1.2rem; }
+.fgrp label { display:block; font-size:.77rem; font-weight:600; color:var(--muted); margin-bottom:.45rem; letter-spacing:.03em; }
+.finput, .ftextarea {
+  width:100%;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  padding:.75rem 1rem;
+  color:var(--text); font-family:'Cairo', sans-serif; font-size:.88rem;
+  outline:none;
+  transition:border-color .25s, background .25s;
+}
+.ftextarea { min-height:110px; resize:vertical; }
+.finput:focus, .ftextarea:focus {
+  border-color:var(--pink);
+  background:rgba(232,23,93,.04);
+}
+.finput::placeholder, .ftextarea::placeholder { color:var(--muted); }
+.btn-send {
+  width:100%; margin-top:.5rem;
+  background:var(--pink); color:#fff;
+  border-radius:var(--radius-sm);
+  padding:.85rem;
+  font-size:.9rem; font-weight:700;
+  display:flex; align-items:center; justify-content:center; gap:.5rem;
+  transition:all .25s;
+  box-shadow:0 4px 20px rgba(232,23,93,.3);
+}
+.btn-send:hover { background:var(--pink-hi); transform:translateY(-1px); box-shadow:0 8px 30px rgba(232,23,93,.45); }
+.btn-send svg { transition:transform .3s; }
+.btn-send:hover svg { transform:translateX(-4px); }
+
+/* ─── FOOTER ──────────────────────────────────────────── */
+footer {
+  background:var(--surface);
+  border-top:1px solid var(--line);
+  padding:3rem 6%;
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:1.5rem;
+}
+.footer-left { }
+.footer-wm { font-size:1.1rem; font-weight:900; letter-spacing:.2em; color:var(--text); }
+.footer-wm span { color:var(--pink); }
+.footer-copy { font-size:.74rem; color:var(--muted); margin-top:.35rem; }
+.footer-socials { display:flex; gap:.6rem; }
+
+/* ─── MODAL ───────────────────────────────────────────── */
+.overlay {
+  display:none; position:fixed; inset:0; z-index:2000;
+  background:rgba(0,0,0,.8);
+  backdrop-filter:blur(12px);
+  align-items:center; justify-content:center;
+}
+.overlay.open { display:flex; }
+.modal {
+  background:var(--card);
+  border:1px solid var(--line-pink);
+  border-radius:var(--radius-xl);
+  padding:2.5rem; width:90%; max-width:380px;
+  animation:pop .35s var(--ease);
+}
+@keyframes pop { from{opacity:0;transform:scale(.88)} to{opacity:1;transform:scale(1)} }
+.modal-wm { font-size:1.3rem; font-weight:900; letter-spacing:.2em; text-align:center; margin-bottom:.35rem; }
+.modal-wm span { color:var(--pink); }
+.modal-sub { font-size:.78rem; color:var(--muted); text-align:center; margin-bottom:2rem; }
+.modal-passfield {
+  width:100%;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  padding:.8rem 1rem;
+  color:var(--text); font-family:'Cairo', sans-serif;
+  font-size:.9rem; text-align:center; letter-spacing:.2em;
+  outline:none; margin-bottom:.8rem;
+  transition:border-color .25s;
+}
+.modal-passfield:focus { border-color:var(--pink); }
+.modal-passfield::placeholder { letter-spacing:0; color:var(--muted); }
+.modal-err {
+  font-size:.76rem; color:#ff5c5c;
+  text-align:center; margin-bottom:.8rem;
+  display:none;
+}
+.modal-err.show { display:block; }
+.btn-modal-enter {
+  width:100%; background:var(--pink); color:#fff;
+  border-radius:var(--radius-sm); padding:.8rem;
+  font-size:.9rem; font-weight:700; margin-bottom:.7rem;
+  display:flex; align-items:center; justify-content:center; gap:.5rem;
+  transition:all .25s;
+}
+.btn-modal-enter:hover { background:var(--pink-hi); }
+.btn-modal-cancel {
+  width:100%; background:transparent;
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm); padding:.7rem;
+  color:var(--muted); font-size:.82rem;
+  transition:all .25s;
+}
+.btn-modal-cancel:hover { border-color:rgba(255,255,255,.2); color:var(--text); }
+
+/* ─── ADMIN ───────────────────────────────────────────── */
+#admin {
+  display:none; position:fixed; inset:0; z-index:3000;
+  background:var(--ink); overflow-y:auto;
+}
+#admin.open { display:block; }
+
+.adm-hdr {
+  position:sticky; top:0; z-index:10;
+  height:60px;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 5%;
+  background:rgba(8,8,16,.95);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line);
+}
+.adm-brand { font-size:.85rem; font-weight:700; letter-spacing:.15em; color:var(--text); }
+.adm-brand span { color:var(--pink); }
+.btn-exit {
+  display:flex; align-items:center; gap:.5rem;
+  background:var(--subtle); border:1px solid var(--line);
+  border-radius:100px; padding:.45rem 1.1rem;
+  color:var(--muted); font-size:.78rem; font-weight:600;
+  transition:all .25s;
+}
+.btn-exit:hover { border-color:var(--line-pink); color:var(--text); }
+.btn-exit svg { transition:transform .25s; }
+.btn-exit:hover svg { transform:translateX(-3px); }
+
+.adm-body { padding:2.5rem 5%; }
+
+.adm-kpis {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:1rem; margin-bottom:2.5rem;
+}
+.adm-kpi {
+  background:var(--card); border:1px solid var(--line);
+  border-radius:var(--radius-md); padding:1.3rem;
+  display:flex; align-items:center; gap:1rem;
+}
+.adm-kpi-ic {
+  width:44px; height:44px; border-radius:var(--radius-sm);
+  background:var(--pink-dim); border:1px solid var(--line-pink);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--pink-hi); flex-shrink:0;
+}
+.adm-kpi-n { font-size:1.6rem; font-weight:900; line-height:1; color:var(--pink); }
+.adm-kpi-l { font-size:.72rem; color:var(--muted); margin-top:.2rem; }
+
+.adm-panel {
+  background:var(--card); border:1px solid var(--line);
+  border-radius:var(--radius-xl); padding:2rem;
+  margin-bottom:2rem;
+}
+.adm-panel-title {
+  font-size:.95rem; font-weight:700;
+  display:flex; align-items:center; gap:.6rem;
+  margin-bottom:1.8rem; padding-bottom:1.2rem;
+  border-bottom:1px solid var(--line);
+}
+.adm-panel-title svg { color:var(--pink); }
+
+.adm-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.adm-fgrp { margin-bottom:1rem; }
+.adm-label { font-size:.76rem; font-weight:600; color:var(--muted); display:block; margin-bottom:.4rem; letter-spacing:.03em; }
+.adm-inp, .adm-ta {
+  width:100%;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  padding:.72rem .95rem;
+  color:var(--text); font-family:'Cairo', sans-serif; font-size:.88rem;
+  outline:none; transition:border-color .25s;
+}
+.adm-ta { min-height:88px; resize:vertical; }
+.adm-inp:focus, .adm-ta:focus { border-color:var(--pink); }
+.adm-inp::placeholder, .adm-ta::placeholder { color:var(--muted); }
+
+.upload-box {
+  border:1.5px dashed var(--line-pink);
+  border-radius:var(--radius-md);
+  padding:2rem; text-align:center;
+  cursor:pointer; position:relative;
+  transition:all .25s;
+}
+.upload-box:hover { border-color:var(--pink); background:var(--pink-dim); }
+.upload-box input[type=file] { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+.upload-ic { color:var(--pink-hi); margin-bottom:.6rem; }
+.upload-lbl { font-size:.78rem; color:var(--muted); }
+.upload-preview { display:none; max-height:100px; border-radius:var(--radius-sm); margin:0 auto .5rem; }
+
+.btn-add-prod {
+  background:var(--pink); color:#fff;
+  border-radius:var(--radius-sm);
+  padding:.75rem 2rem; font-size:.88rem; font-weight:700;
+  display:inline-flex; align-items:center; gap:.5rem;
+  transition:all .25s; margin-top:1rem;
+}
+.btn-add-prod:hover { background:var(--pink-hi); transform:translateY(-1px); }
+
+.adm-prods-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:1rem;
+}
+.adm-prod {
+  background:var(--card-hi); border:1px solid var(--line);
+  border-radius:var(--radius-md); overflow:hidden;
+}
+.adm-prod-img {
+  width:100%; height:150px;
+  background:linear-gradient(145deg,#131320,#1e1228);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--line-pink); position:relative; overflow:hidden;
+}
+.adm-prod-img img { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
+.adm-prod-body { padding:1rem; }
+.adm-prod-name { font-size:.88rem; font-weight:700; margin-bottom:.3rem; }
+.adm-prod-price { font-size:.82rem; color:var(--pink); font-weight:700; margin-bottom:.8rem; }
+.btn-del {
+  width:100%;
+  background:rgba(255,80,80,.07); border:1px solid rgba(255,80,80,.15);
+  border-radius:var(--radius-sm); padding:.5rem;
+  color:#ff5c5c; font-size:.78rem; font-weight:700;
+  display:flex; align-items:center; justify-content:center; gap:.4rem;
+  transition:all .25s;
+}
+.btn-del:hover { background:rgba(255,80,80,.18); border-color:#ff5c5c; }
+
+/* ─── TOAST ───────────────────────────────────────────── */
+.toast {
+  position:fixed; bottom:2rem; left:50%;
+  transform:translateX(-50%) translateY(80px);
+  background:var(--card-hi);
+  border:1px solid var(--line-pink);
+  border-radius:100px;
+  padding:.7rem 1.6rem;
+  font-size:.82rem; font-weight:600;
+  display:flex; align-items:center; gap:.5rem;
+  color:var(--text); z-index:9999;
+  transition:transform .4s var(--ease);
+  box-shadow:0 8px 30px rgba(0,0,0,.5);
+  pointer-events:none;
+}
+.toast.up { transform:translateX(-50%) translateY(0); }
+.toast svg { color:var(--pink-hi); flex-shrink:0; }
+
+/* ─── ANIMATIONS ──────────────────────────────────────── */
+@keyframes fade-up {
+  from { opacity:0; transform:translateY(28px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.reveal {
+  opacity:0; transform:translateY(24px);
+  transition:opacity .6s ease, transform .6s ease;
+}
+.reveal.in { opacity:1; transform:translateY(0); }
+
+/* ─── RESPONSIVE ──────────────────────────────────────── */
+@media (max-width:960px) {
+  #hero { grid-template-columns:1fr; padding-top:100px; }
+  .hero-vis { order:-1; }
+  .hero-frame { max-width:340px; }
+  .chip-top, .chip-bot { display:none; }
+  #about .inner, #contact .inner { grid-template-columns:1fr; gap:3rem; }
+  .nav-links, .hdr-cta { display:none; }
+  .burger { display:flex; }
+  .adm-grid { grid-template-columns:1fr; }
+}
+@media (max-width:640px) {
+  .section { padding:70px 5%; }
+  .hero-kpi { gap:1.5rem; }
+  .about-pills { grid-template-columns:1fr; }
+  .kpi-n { font-size:1.5rem; }
+  footer { flex-direction:column; align-items:flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ LOADER ═══════════════ -->
+<div id="loader">
+  <div class="loader-wordmark">KITI<span>WEAR</span></div>
+  <div class="loader-bar"><div class="loader-fill" id="lFill"></div></div>
+</div>
+
+<!-- ═══════════════ TOAST ════════════════ -->
+<div class="toast" id="toast">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastMsg"></span>
+</div>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header id="hdr">
+  <a href="#home" class="wordmark">KITI<span style="color:var(--pink)">WEAR</span></a>
+  <ul class="nav-links">
+    <li><a href="#home">الرئيسية</a></li>
+    <li><a href="#about">من نحن</a></li>
+    <li><a href="#products">منتجاتنا</a></li>
+    <li><a href="#why">لماذا نحن</a></li>
+    <li><a href="#contact">تواصل معنا</a></li>
+  </ul>
+  <button class="hdr-cta" onclick="openModal()">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+    لوحة التحكم
+  </button>
+  <button class="burger" id="burger" onclick="toggleMenu()" aria-label="القائمة">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- Mobile menu -->
+<nav class="mob-menu" id="mobMenu">
+  <a href="#home"     onclick="closeMenu()">الرئيسية</a>
+  <a href="#about"    onclick="closeMenu()">من نحن</a>
+  <a href="#products" onclick="closeMenu()">منتجاتنا</a>
+  <a href="#why"      onclick="closeMenu()">لماذا نحن</a>
+  <a href="#contact"  onclick="closeMenu()">تواصل معنا</a>
+  <button class="btn-fill" style="width:fit-content" onclick="openModal();closeMenu()">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+    لوحة التحكم
+  </button>
+</nav>
+
+<!-- ═══════════════ HERO ══════════════════ -->
+<section id="home" style="padding:90px 6% 60px; min-height:100svh; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:0; position:relative; overflow:hidden;">
+  <div class="hero-ambient">
+    <div class="amb-circle amb-1"></div>
+    <div class="amb-circle amb-2"></div>
+  </div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-copy">
+    <div class="hero-tag">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      كوليكشن صيف 2026 متاح الآن
+    </div>
+    <h1 class="hero-h1">KITIWEAR<br>
+    </h1>
+    <p class="hero-p">ملابس اوفز سايز للبنات مصمَّمة بأناقة فائقة — تجمع بين الراحة و الأناقة</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-fill">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        تسوّقي الآن
+      </a>
+      <a href="#about" class="btn-ghost">
+        اكتشفي المزيد
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 5 5 12 12 19"/></svg>
+      </a>
+    </div>
+    <div class="hero-kpi">
+      <div class="kpi"><div class="kpi-n">100%</div><div class="kpi-l">جودة مضمونة</div></div>
+    </div>
+  </div>
+
+  <div class="hero-vis">
+    <div class="hero-frame">
+      <div class="hero-img-box">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span>KITIWEAR</span>
+      </div>
+      <div class="chip chip-top">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        New Arrivals
+      </div>
+      <div class="chip chip-bot">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        Best Seller
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ MARQUEE ═══════════════ -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="mTrack">
+    <!-- filled by JS -->
+  </div>
+</div>
+
+<!-- ═══════════════ ABOUT ═════════════════ -->
+<section id="about" class="section section-alt">
+  <div class="inner reveal">
+    <div class="about-visual">
+      <div class="about-img">
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+      <div class="about-accent">
+        <strong>2026</strong>
+        <span>تأسّس البراند</span>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        من نحن
+      </div>
+      <h2 class="section-h2">KITIWEAR</h2>
+      <p class="section-body">براند جزائر متخصص في الملابس أوفر سايز  للبنات , نجمع بين الراحة و البساطة و الأناقة من اجل راحة عند ارتداء قطعة من براند كيتي وير حيث من وراء كل قطعة جودة عالية و قماش ممتاز و تصميم انيق و مميز . </p>
+      <div class="about-pills">
+        <div class="pill">
+          <div class="pill-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </div>
+          <div>
+            <div class="pill-title">تصميم عصري</div>
+            <div class="pill-desc">ألوان وأنماط تواكب أحدث الصيحات العالمية</div>
+          </div>
+        </div>
+        <div class="pill">
+          <div class="pill-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <div class="pill-title">أقمشة عالية الجودة</div>
+            <div class="pill-desc">خامات صديقة للبشرة </div>
+          </div>
+        </div>
+        <div class="pill">
+          <div class="pill-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div>
+            <div class="pill-title">أداء عالٍ</div>
+            <div class="pill-desc">مصمَّمة خصيصاً من اجل تصاميم مميزة</div>
+          </div>
+        </div>
+        <div class="pill">
+          <div class="pill-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <div>
+            <div class="pill-title">جودة مضمونة</div>
+            <div class="pill-desc">معايير تصنيع صارمة في كل منتج نقدّمه</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PRODUCTS ══════════════ -->
+<section id="products" class="section">
+  <div class="prods-head reveal">
+    <div>
+      <div class="eyebrow">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        منتجاتنا
+      </div>
+      <h2 class="section-h2">الكوليكشن</h2>
+    </div>
+    <a href="#contact" class="btn-ghost">عرض الكل</a>
+  </div>
+  <div class="products-grid" id="prodsGrid">
+    <div class="empty-state">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <p>لا توجد منتجات بعد — أضيفي منتجاتك من لوحة التحكم</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ WHY ════════════════════ -->
+<section id="why" class="section section-alt">
+  <div class="why-head reveal">
+    <div class="eyebrow" style="justify-content:center">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      لماذا نحن
+    </div>
+    <h2 class="section-h2" style="text-align:center">ما يجعلنا مختلفين</h2>
+    <p class="section-body" style="margin-inline:auto;text-align:center">نحن لسنا مجرد براند ملابس — نبني مجتمعاً مميز عن الباقي </p>
+  </div>
+  <div class="why-grid reveal">
+    <div class="why-card">
+      <div class="why-ic">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </div>
+      <div class="why-title">شحن سريع</div>
+      <div class="why-desc">نوصّل طلبك في 24 ساعة داخل الجزائر</div>
+    </div>
+    <div class="why-card">
+      <div class="why-ic">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 22l1-1h18l1 1"/><path d="M6.09 12c.18-.98.65-1.74 1.41-2.5C9 8 11 6 12 4c1 2 3 4 4.5 5.5.76.76 1.23 1.52 1.41 2.5"/><path d="M12 22V13"/><path d="M9 15h6"/></svg>
+      </div>
+      <div class="why-title">استدامة</div>
+      <div class="why-desc">نستخدم خامات صديقة للبيئة لمستقبل أفضل ولكوكب أجمل</div>
+    </div>
+    <div class="why-card">
+      <div class="why-ic">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <div class="why-title">دعم 24 / 7</div>
+      <div class="why-desc">فريقنا دائماً هنا لمساعدتك في أي وقت تحتاجين فيه</div>
+    </div>
+    <div class="why-card">
+      <div class="why-ic">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="why-title">جودة معتمدة</div>
+      <div class="why-desc">كل منتج يمر باختبارات صارمة قبل أن يصل إلى يديك</div>
+    </div>
+    <div class="why-card">
+      <div class="why-ic">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.71"/></svg>
+      </div>
+      <div class="why-title">تحديث مستمر</div>
+      <div class="why-desc">نضيف تصاميم جديدة باستمرار لتواكب أحدث الصيحات</div>
+    </div>
+    <div class="why-card">
+      <div class="why-ic">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="why-title">مجتمع نسائي</div>
+      <div class="why-desc">انضمّي لآلاف البنات المُلهِمات في مجتمع KITIWEAR المتنامي</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<section id="contact" class="section">
+  <div class="inner reveal">
+    <div class="contact-info">
+      <div class="eyebrow">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.08 6.08l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 17z"/></svg>
+        تواصل معنا
+      </div>
+      <h2 class="section-h2">KITIWEAR</h2>
+      <p class="section-body">هل لديك استفسار أو اقتراح ؟ لا تترددي في التواصل معنا.</p>
+
+      <div style="margin-top:2rem">
+        <div class="c-item">
+          <div class="c-ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="c-text"><strong>الموقع</strong><span>الجزائر</span></div>
+        </div>
+      </div>
+
+      <div class="socials">
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/kiti.wear/" class="soc-btn" title="Instagram">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <!-- TikTok -->
+        <a href="#" class="soc-btn" title="TikTok">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.27 8.27 0 004.84 1.55V6.78a4.85 4.85 0 01-1.07-.09z"/></svg>
+        </a>
+        <!-- Snapchat -->
+        <a href="#" class="soc-btn" title="Snapchat">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.206.793c.99 0 4.347.276 5.93 3.821.5 1.17.45 3.14.416 4.296l-.004.145c.972.16 1.897.484 1.897 1.07 0 .37-.28.695-.831.965-.126.068-.253.11-.374.15-.477.156-1.003.328-1.254 1.015a1.16 1.16 0 00.037.906c.484.902 1.805 2.94 3.47 3.405.272.078.483.27.483.49 0 .16-.11.31-.276.43-.618.46-1.615.718-3.005.772l-.005.01c-.137.387-.416.593-.83.593-.37 0-.744-.142-1.17-.296-.7-.258-1.57-.577-2.905-.577-.955 0-1.73.232-2.38.43-.68.202-1.26.38-1.84.38-.583 0-.864-.268-.973-.594-.086-.253-.152-.497-.26-.695-1.39-.054-2.386-.312-3.004-.77a.65.65 0 01-.276-.43c0-.22.21-.41.483-.49 1.665-.465 2.986-2.503 3.47-3.405.234-.437.263-.77.037-.905-.252-.688-.777-.86-1.254-1.016-.12-.04-.248-.082-.374-.15-.55-.27-.83-.594-.83-.965 0-.585.924-.91 1.896-1.07l-.004-.145c-.033-1.156-.083-3.126.416-4.296 1.584-3.545 4.94-3.82 5.93-3.82z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="cform">
+      <div class="cform-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        أرسلي رسالتك
+      </div>
+      <div class="fgrp">
+        <label>الاسم كامل</label>
+        <input class="finput" type="text" placeholder="اسمك" id="cName">
+      </div>
+      <div class="fgrp">
+        <label>البريد الإلكتروني</label>
+        <input class="finput" type="email" placeholder="example@email.com" id="cEmail">
+      </div>
+      <div class="fgrp">
+        <label>الرسالة</label>
+        <textarea class="ftextarea" placeholder="اكتبي رسالتك هنا..." id="cMsg"></textarea>
+      </div>
+      <button class="btn-send" onclick="sendMsg()">
+        إرسال الرسالة
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ════════════════ -->
+<footer>
+  <div class="footer-left">
+    <div class="footer-wm">KITI<span>WEAR</span></div>
+    <div class="footer-copy">© 2026 KITIWEAR — جميع الحقوق محفوظة</div>
+  </div>
+  <div class="footer-socials">
+    <a href="https://www.instagram.com/kiti.wear/" class="soc-btn" title="Instagram">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    </a>
+    <a href="#" class="soc-btn" title="TikTok">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.27 8.27 0 004.84 1.55V6.78a4.85 4.85 0 01-1.07-.09z"/></svg>
+    </a>
+  </div>
+</footer>
+
+<!-- ═══════════════ PASSWORD MODAL ════════ -->
+<div class="overlay" id="loginOverlay">
+  <div class="modal">
+    <div class="modal-wm">KITI<span>WEAR</span></div>
+    <div class="modal-sub">أدخلي كلمة المرور للوصول إلى لوحة التحكم</div>
+    <input type="password" class="modal-passfield" id="passInput" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter')verifyPass()">
+    <div class="modal-err" id="passErr">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:inline-block;vertical-align:middle;margin-left:.3rem"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      كلمة المرور غير صحيحة
+    </div>
+    <button class="btn-modal-enter" onclick="verifyPass()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      دخول
+    </button>
+    <button class="btn-modal-cancel" onclick="closeModal()">إلغاء</button>
+  </div>
+</div>
+
+<!-- ═══════════════ ADMIN PANEL ═══════════ -->
+<div id="admin">
+  <div class="adm-hdr">
+    <div>
+      <div class="adm-brand">KITI<span>WEAR</span></div>
+    </div>
+    <button class="btn-exit" onclick="exitAdmin()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 5 5 12 12 19"/></svg>
+      الخروج
+    </button>
+  </div>
+
+  <div class="adm-body">
+    <!-- KPIs -->
+    <div class="adm-kpis">
+      <div class="adm-kpi">
+        <div class="adm-kpi-ic">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </div>
+        <div>
+          <div class="adm-kpi-n" id="kpiTotal">0</div>
+          <div class="adm-kpi-l">إجمالي المنتجات</div>
+        </div>
+      </div>
+      <div class="adm-kpi">
+        <div class="adm-kpi-ic">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <div class="adm-kpi-n" id="kpiLast" style="font-size:1rem">—</div>
+          <div class="adm-kpi-l">آخر إضافة</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add product -->
+    <div class="adm-panel">
+      <div class="adm-panel-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        إضافة منتج جديد
+      </div>
+      <div class="adm-fgrp">
+        <label class="adm-label">اسم المنتج *</label>
+        <input class="adm-inp" type="text" id="pName" placeholder="مثال: تيشيرت رياضي">
+      </div>
+      <div class="adm-fgrp">
+        <label class="adm-label">وصف المنتج</label>
+        <textarea class="adm-ta" id="pDesc" placeholder="وصف قصير يظهر تحت اسم المنتج..."></textarea>
+      </div>
+      <div class="adm-grid">
+        <div class="adm-fgrp">
+          <label class="adm-label">السعر الجديد (دج) *</label>
+          <input class="adm-inp" type="number" id="pNew" placeholder="1990">
+        </div>
+        <div class="adm-fgrp">
+          <label class="adm-label">السعر القديم (دج)</label>
+          <input class="adm-inp" type="number" id="pOld" placeholder="2990">
+        </div>
+      </div>
+      <div class="adm-fgrp">
+        <label class="adm-label">صورة المنتج</label>
+        <div class="upload-box" id="upBox">
+          <input type="file" accept="image/*" id="pImg" onchange="previewImg(event)">
+          <div class="upload-ic">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" color="var(--pink-hi)"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </div>
+          <div class="upload-lbl">اضغطي لرفع صورة المنتج</div>
+          <img class="upload-preview" id="imgPrev" alt="">
+        </div>
+      </div>
+      <button class="btn-add-prod" onclick="addProd()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        إضافة المنتج
+      </button>
+    </div>
+
+    <!-- Products list -->
+    <div class="adm-panel-title" style="padding:0;border:none;margin-bottom:1.2rem">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--pink)" stroke-width="2.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      المنتجات (<span id="admProdCount">0</span>)
+    </div>
+    <div class="adm-prods-grid" id="admGrid">
+      <p style="color:var(--muted);font-size:.82rem">لا توجد منتجات بعد.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ JAVASCRIPT ════════════ -->
+<script>
+/* ── DATA ── */
+let prods = JSON.parse(localStorage.getItem('kw_prods') || '[]');
+
+/* ── LOADER ── */
+window.addEventListener('load', () => {
+  const fill = document.getElementById('lFill');
+  fill.style.width = '100%';
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('out');
+    initReveal();
+  }, 1400);
+});
+
+/* ── HEADER ── */
+window.addEventListener('scroll', () => {
+  document.getElementById('hdr').classList.toggle('compact', scrollY > 60);
+});
+
+/* ── MARQUEE ── */
+(function(){
+  const items = [
+    'ملابس رياضية', 'جودة عالية', 'تصميم عصري', 'شحن سريع',
+    'Sportwear', 'Free Returns', 'New Collection', 'Made for Women'
+  ];
+  const track = document.getElementById('mTrack');
+  const all = [...items, ...items, ...items, ...items];
+  track.innerHTML = all.map(t => `
+    <div class="marquee-item">
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="var(--pink)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      ${t}
+    </div>`).join('');
+})();
+
+/* ── SCROLL REVEAL ── */
+function initReveal() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: .1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+}
+
+/* ── MOBILE MENU ── */
+function toggleMenu() {
+  const m = document.getElementById('mobMenu');
+  const b = document.getElementById('burger');
+  m.classList.toggle('show');
+  b.classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('mobMenu').classList.remove('show');
+  document.getElementById('burger').classList.remove('open');
+}
+
+/* ── TOAST ── */
+function toast(msg, ok=true) {
+  const t = document.getElementById('toast');
+  const svg = t.querySelector('svg');
+  document.getElementById('toastMsg').textContent = msg;
+  svg.style.color = ok ? 'var(--pink-hi)' : '#ff5c5c';
+  t.classList.add('up');
+  setTimeout(() => t.classList.remove('up'), 3200);
+}
+
+/* ── MODAL ── */
+function openModal() {
+  document.getElementById('loginOverlay').classList.add('open');
+  document.getElementById('passInput').value = '';
+  document.getElementById('passErr').classList.remove('show');
+  setTimeout(() => document.getElementById('passInput').focus(), 200);
+}
+function closeModal() { document.getElementById('loginOverlay').classList.remove('open'); }
+function verifyPass() {
+  const PASS = 'ADMINKITIWEAR2026';
+  if (document.getElementById('passInput').value === PASS) {
+    closeModal();
+    openAdmin();
+  } else {
+    document.getElementById('passErr').classList.add('show');
+    document.getElementById('passInput').value = '';
+    document.getElementById('passInput').focus();
+  }
+}
+
+/* ── ADMIN ── */
+function openAdmin() {
+  document.getElementById('admin').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  renderAdm();
+}
+function exitAdmin() {
+  document.getElementById('admin').classList.remove('open');
+  document.body.style.overflow = '';
+  renderPub();
+}
+
+/* ── IMAGE PREVIEW ── */
+function previewImg(e) {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    const p = document.getElementById('imgPrev');
+    p.src = ev.target.result; p.style.display = 'block';
+    document.querySelector('.upload-ic').style.display = 'none';
+    document.querySelector('.upload-lbl').style.display = 'none';
+  };
+  r.readAsDataURL(f);
+}
+
+/* ── ADD PRODUCT ── */
+function addProd() {
+  const name = document.getElementById('pName').value.trim();
+  const desc = document.getElementById('pDesc').value.trim();
+  const np   = document.getElementById('pNew').value.trim();
+  const op   = document.getElementById('pOld').value.trim();
+  const file = document.getElementById('pImg').files[0];
+  if (!name || !np) { toast('يرجى إدخال الاسم والسعر الجديد', false); return; }
+
+  const save = (img) => {
+    prods.unshift({ id: Date.now(), name, desc: desc || 'منتج رياضي عالي الجودة من KITIWEAR', np, op, img });
+    localStorage.setItem('kw_prods', JSON.stringify(prods));
+    resetForm(); renderAdm();
+    toast('تم إضافة المنتج بنجاح');
+  };
+  if (file) { const r = new FileReader(); r.onload = ev => save(ev.target.result); r.readAsDataURL(file); }
+  else save('');
+}
+
+function resetForm() {
+  ['pName','pDesc','pNew','pOld'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('pImg').value = '';
+  const p = document.getElementById('imgPrev'); p.style.display = 'none';
+  document.querySelector('.upload-ic').style.display = 'block';
+  document.querySelector('.upload-lbl').style.display = 'block';
+}
+
+/* ── DELETE ── */
+function delProd(id) {
+  if (!confirm('حذف هذا المنتج؟')) return;
+  prods = prods.filter(p => p.id !== id);
+  localStorage.setItem('kw_prods', JSON.stringify(prods));
+  renderAdm(); toast('تم حذف المنتج', false);
+}
+
+/* ── RENDER ADMIN ── */
+function renderAdm() {
+  document.getElementById('kpiTotal').textContent = prods.length;
+  document.getElementById('kpiLast').textContent = prods.length ? prods[0].name.substring(0,14)+'…' : '—';
+  document.getElementById('admProdCount').textContent = prods.length;
+  const g = document.getElementById('admGrid');
+  if (!prods.length) { g.innerHTML = '<p style="color:var(--muted);font-size:.82rem">لا توجد منتجات بعد.</p>'; return; }
+  g.innerHTML = prods.map(p => `
+    <div class="adm-prod">
+      <div class="adm-prod-img">
+        ${p.img ? `<img src="${p.img}" alt="${p.name}">` :
+          `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`}
+      </div>
+      <div class="adm-prod-body">
+        <div class="adm-prod-name">${p.name}</div>
+        <div class="adm-prod-price">${p.np} دج ${p.op ? `<span style="text-decoration:line-through;color:var(--muted);font-weight:400;font-size:.74rem">${p.op} دج</span>` : ''}</div>
+        <button class="btn-del" onclick="delProd(${p.id})">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+          حذف المنتج
+        </button>
+      </div>
+    </div>`).join('');
+}
+
+/* ── RENDER PUBLIC ── */
+function renderPub() {
+  const g = document.getElementById('prodsGrid');
+  if (!prods.length) {
+    g.innerHTML = `<div class="empty-state">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <p>لا توجد منتجات بعد</p></div>`;
+    return;
+  }
+  g.innerHTML = prods.map(p => {
+    const disc = (p.op && p.np) ? Math.round((1 - p.np/p.op)*100) : 0;
+    return `<div class="prod-card reveal">
+      <div class="prod-img">
+        ${p.img ? `<img src="${p.img}" alt="${p.name}">` :
+          `<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`}
+        ${disc > 0 ? `<div class="prod-badge">−${disc}%</div>` : ''}
+      </div>
+      <div class="prod-body">
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-desc">${p.desc}</div>
+        <div class="prod-foot">
+          <div class="prod-prices">
+            <div class="price-new">${p.np} دج</div>
+            ${p.op ? `<div class="price-old">${p.op} دج</div>` : ''}
+          </div>
+          <button class="btn-cart" onclick="toast('تمت الإضافة إلى السلة')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  setTimeout(initReveal, 60);
+}
+
+/* ── CONTACT ── */
+function sendMsg() {
+  const n = document.getElementById('cName').value.trim();
+  const e = document.getElementById('cEmail').value.trim();
+  const m = document.getElementById('cMsg').value.trim();
+  if (!n || !e || !m) { toast('يرجى تعبئة جميع الحقول', false); return; }
+  ['cName','cEmail','cMsg'].forEach(id => document.getElementById(id).value = '');
+  toast('تم إرسال رسالتك بنجاح');
+}
+
+/* ── INIT ── */
+renderPub();
+</script>
+</body>
+</html>
